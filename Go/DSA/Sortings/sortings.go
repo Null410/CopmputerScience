@@ -290,3 +290,36 @@ func CombSortFunc[T any](seq iter.Seq[T], compare func(a, b T) int) []T {
 func CombSort[T cmp.Ordered](seq iter.Seq[T]) []T {
 	return CombSortFunc(seq, cmp.Compare)
 }
+
+func shellFunc[T any](arr []T, compare func(a, b T) int, step int, nextStep func(step int) int) {
+	for step > 0 {
+		for i := step; i < len(arr); i++ {
+			item := arr[i]
+			j := i - step
+			for j >= 0 && compare(arr[j], item) > 0 {
+				arr[j+step] = arr[j]
+				j -= step
+			}
+			arr[j+step] = item
+		}
+		step = nextStep(step)
+	}
+}
+
+// Shell sort
+// Returns a new slice []T, sorted according to the comparison function.
+func ShellSortFunc[T any](seq iter.Seq[T], compare func(a, b T) int) []T {
+	arr := slices.Collect(seq)
+	nextStep := func(step int) int {
+		return step / 2
+	}
+	step := nextStep(len(arr))
+	shellFunc(arr, compare, step, nextStep)
+	return arr
+}
+
+// Shell sort
+// Returns a mew slice []T, sorted in ascending order.
+func ShellSort[T cmp.Ordered](seq iter.Seq[T]) []T {
+	return ShellSortFunc(seq, cmp.Compare)
+}
