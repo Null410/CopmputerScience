@@ -29,6 +29,7 @@ func getSorts() []sortFunc {
 		{"MergeSort", sortings.MergeSort[int]},
 		{"CombSort", sortings.CombSort[int]},
 		{"ShellSort", sortings.ShellSort[int]},
+		{"ShellKnuthSort", sortings.ShellKnuthSort[int]},
 	}
 }
 

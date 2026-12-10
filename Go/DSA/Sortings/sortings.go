@@ -323,3 +323,26 @@ func ShellSortFunc[T any](seq iter.Seq[T], compare func(a, b T) int) []T {
 func ShellSort[T cmp.Ordered](seq iter.Seq[T]) []T {
 	return ShellSortFunc(seq, cmp.Compare)
 }
+
+// Shell sort (Knuth sequence)
+// Returns a new slice []T, sorted according to the comparison function.
+func ShellKnuthSortFunc[T any](seq iter.Seq[T], compare func(a, b T) int) []T {
+	arr := slices.Collect(seq)
+	step := 1
+	for step < len(arr)/3 {
+		step = step*3 + 1
+	}
+
+	nextStep := func(step int) int {
+		return int((step - 1) / 3)
+	}
+
+	shellFunc(arr, compare, step, nextStep)
+	return arr
+}
+
+// Shell sort (Knuth sequence)
+// Returns a mew slice []T, sorted in ascending order.
+func ShellKnuthSort[T cmp.Ordered](seq iter.Seq[T]) []T {
+	return ShellKnuthSortFunc(seq, cmp.Compare)
+}
